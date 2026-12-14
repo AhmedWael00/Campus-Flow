@@ -1,0 +1,15 @@
+@reference "../../index.css";
+
+@layer components {
+  .cf-card{@apply bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md shadow-sm}
+  .cf-line{@apply border-light-outline-variant dark:border-dark-outline-variant}
+  .cf-muted{@apply text-light-on-surface-variant dark:text-dark-on-surface-variant}
+  .cf-soft{@apply bg-light-surface-container-low dark:bg-dark-surface-container-low}
+  .cf-code{@apply px-2.5 py-1 rounded-lg bg-light-primary-tint dark:bg-dark-primary-tint text-light-on-primary-tint dark:text-dark-on-primary-tint font-mono text-xs font-medium}
+  .cf-btn{@apply inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg border border-light-outline-variant dark:border-dark-outline-variant text-label-lg font-medium hover:bg-light-surface-container dark:hover:bg-dark-surface-container}
+  .cf-primary{@apply inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-light-primary dark:bg-dark-primary-container text-light-on-primary text-label-lg font-medium shadow-sm hover:opacity-95}
+  .cf-icon{@apply w-8 h-8 rounded-lg flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container}
+  .cf-input{@apply w-full px-3 py-2 rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface-container-low text-body-md focus:outline-none focus:ring-2 focus:ring-light-primary}
+  .cf-bar{@apply w-full h-2 rounded-full overflow-hidden bg-light-surface-container dark:bg-dark-surface-container}
+  .cf-fill{@apply h-full rounded-full bg-light-primary dark:bg-dark-primary}
+}
