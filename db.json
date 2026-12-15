@@ -1,0 +1,46 @@
+{
+  "courses": [
+    {
+      "id": "1",
+      "name": "Human-Computer Interaction",
+      "code": "CS401",
+      "instructor": "Dr. Sarah Ahmed",
+      "description": "UI/UX principles, user-centered design, and React frontend architecture."
+    },
+    {
+      "id": "2",
+      "name": "Software Engineering",
+      "code": "CS305",
+      "instructor": "Dr. Mohamed Ali",
+      "description": "Agile workflows, software testing, and system design."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "101",
+      "title": "Build Campus Flow Wireframes",
+      "description": "Design dashboard and task views layout",
+      "courseId": "1",
+      "dueDate": "2026-12-16",
+      "priority": "High",
+      "status": "In Progress"
+    },
+    {
+      "id": "102",
+      "title": "Write API Integration Tests",
+      "description": "Verify GET, POST, PUT, and DELETE endpoints",
+      "courseId": "2",
+      "dueDate": "2026-12-18",
+      "priority": "Medium",
+      "status": "To Do"
+    }
+  ],
+  "profile": {
+    "name": "Ahmed Wael",
+    "email": "student@university.edu.eg",
+    "major": "Computer Science",
+    "year": "4th Yr",
+    "theme": "dark"
+  },
+  "$schema": "./node_modules/json-server/schema.json"
+}
