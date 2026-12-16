@@ -19,40 +19,48 @@ const PREFERENCES = [
 const card = "bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md shadow-sm";
 const border = "border-light-outline-variant dark:border-dark-outline-variant";
 const muted = "text-light-on-surface-variant dark:text-dark-on-surface-variant";
-const input = `w-full px-3 py-2 rounded border ${border} bg-light-surface-container-low dark:bg-dark-surface-container-low text-body-md focus:outline-none focus:ring-2 focus:ring-light-primary`;
+const input = `w-full px-3 py-2 rounded border ${border} bg-light-surface-container-low dark:bg-dark-surface-container-low text-body-md focus:outline-none focus:ring-2 focus:ring-light-primary disabled:opacity-60 disabled:cursor-not-allowed`;
 
 // حركة الأزرار وشكل الماوس
 const anim = "cursor-pointer transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-95 motion-reduce:transform-none";
 
-// بيحول "4th Year" أو "4th Yr" لنفس الصيغة
-const toShortYear = (year = "") => year.replace("Year", "Yr");
-
 export default function Profile() {
   const { profile, updateProfile, setThemeMode } = useAppContext();
+  const [hasProfile, setHasProfile] = useState(false);
+  // form = null معناها إن الحقول مقفولة
   const [form, setForm] = useState(null);
+  const [saving, setSaving] = useState(false);
+  const nameRef = useRef(null);
+  const isEditing = form !== null;
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const [saving, setSaving] = useState(false);
   const [status, setStatus] = useState({ type: "", text: "" });
-  const nameRef = useRef(null);
 
-  // تحميل البيانات وملء الفورم
+  // تحميل بيانات البروفايل
   useEffect(() => {
     api
       .get("/profile")
-      .then(({ data }) => {
-        if (data?.name) {
-          setForm({ name: data.name, email: data.email || "", major: data.major || "", year: toShortYear(data.year) });
-        }
-      })
+      .then(({ data }) => setHasProfile(Boolean(data?.name)))
       .catch(() => setError("Failed to load your profile. Make sure json-server is running."))
       .finally(() => setLoading(false));
   }, []);
 
-  const handleChange = (e) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
+  // التركيز على الاسم أول ما التعديل يبدأ
+  useEffect(() => {
+    if (isEditing) nameRef.current.focus();
+  }, [isEditing]);
+
+  const startEditing = () => {
     setStatus({ type: "", text: "" });
+    setForm({
+      name: profile.name || "",
+      email: profile.email || "",
+      major: profile.major || "",
+      year: (profile.year || "1st Yr").replace("Year", "Yr"),
+    });
   };
+
+  const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -64,7 +72,7 @@ export default function Profile() {
     setSaving(true);
     try {
       await updateProfile({ ...profile, ...data });
-      setForm(data);
+      setForm(null);
       setStatus({ type: "success", text: "Changes saved successfully." });
     } catch {
       setStatus({ type: "error", text: "Could not save changes. Try again." });
@@ -83,8 +91,10 @@ export default function Profile() {
 
   if (loading) return <Loader text="Loading profile..." />;
   if (error) return <ErrorMessage message={error} onRetry={() => window.location.reload()} />;
-  if (!form) return <EmptyState title="No profile found" message="Add a profile object to db.json." />;
+  if (!hasProfile) return <EmptyState title="No profile found" message="Add a profile object to db.json." />;
 
+  // وقت التعديل بنعرض form، وغير كده بيانات البروفايل
+  const values = form ?? { ...profile, year: (profile.year || "").replace("Year", "Yr") };
   const initials = profile.name?.split(" ").map((w) => w[0]).slice(0, 2).join("").toUpperCase();
   const details = [["Major", profile.major], ["Academic Year", profile.year]];
 
@@ -128,15 +138,18 @@ export default function Profile() {
             <div className="flex items-center justify-between gap-3">
               <div>
                 <h2 className="text-title-lg font-semibold">Account Information</h2>
-                <p className={`text-body-sm ${muted}`}>Edit your personal and academic profile details</p>
+                <p className={`text-body-sm ${muted}`}>Your personal and academic profile details</p>
               </div>
-              <button
-                type="button"
-                onClick={() => nameRef.current.focus()}
-                className={`${anim} px-3 py-1.5 rounded border ${border} text-label-md font-medium shrink-0 hover:bg-light-surface-container dark:hover:bg-dark-surface-container`}
-              >
-                Edit Profile
-              </button>
+              {!isEditing && (
+                <button
+                  key="edit"
+                  type="button"
+                  onClick={startEditing}
+                  className={`${anim} px-4 py-2 rounded bg-light-primary text-white text-label-lg font-medium hover:opacity-90 shrink-0`}
+                >
+                  Edit Profile
+                </button>
+              )}
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -147,8 +160,9 @@ export default function Profile() {
                     ref={f.name === "name" ? nameRef : null}
                     name={f.name}
                     type={f.type}
-                    value={form[f.name]}
+                    value={values[f.name] || ""}
                     onChange={handleChange}
+                    disabled={!isEditing}
                     required
                     className={input}
                   />
@@ -156,7 +170,7 @@ export default function Profile() {
               ))}
               <label className="block space-y-1.5">
                 <span className="block text-label-md font-medium">Academic Year</span>
-                <select name="year" value={form.year} onChange={handleChange} className={`${input} cursor-pointer`}>
+                <select name="year" value={values.year} onChange={handleChange} disabled={!isEditing} className={`${input} cursor-pointer`}>
                   {YEARS.map((y) => (
                     <option key={y} value={`${y} Yr`}>{y} Year</option>
                   ))}
@@ -164,21 +178,34 @@ export default function Profile() {
               </label>
             </div>
 
-            <div className="flex items-center justify-between gap-4">
-              <span
-                role="status"
-                className={`text-body-sm font-medium ${status.type === "error" ? "text-light-error dark:text-dark-error" : "text-light-success dark:text-dark-success"}`}
-              >
-                {status.text}
-              </span>
-              <button
-                type="submit"
-                disabled={saving}
-                className={`${anim} px-4 py-2 rounded bg-light-primary text-white text-label-lg font-medium hover:opacity-90 disabled:opacity-60 disabled:cursor-not-allowed shrink-0`}
-              >
-                {saving ? "Saving..." : "Save Changes"}
-              </button>
-            </div>
+            <p
+              role="status"
+              className={`text-body-sm font-medium ${status.type === "error" ? "text-light-error dark:text-dark-error" : "text-light-success dark:text-dark-success"}`}
+            >
+              {status.text}
+            </p>
+
+            {isEditing && (
+              <div className="flex justify-end gap-3">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setForm(null);
+                    setStatus({ type: "", text: "" });
+                  }}
+                  className={`${anim} px-4 py-2 rounded border ${border} text-label-lg font-medium`}
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={saving}
+                  className={`${anim} px-4 py-2 rounded bg-light-primary text-white text-label-lg font-medium disabled:opacity-60`}
+                >
+                  {saving ? "Saving..." : "Save Changes"}
+                </button>
+              </div>
+            )}
           </form>
 
           <hr className={border} />
