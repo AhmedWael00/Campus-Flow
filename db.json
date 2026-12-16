@@ -17,22 +17,14 @@
   ],
   "tasks": [
     {
-      "id": "101",
-      "title": "Build Campus Flow Wireframes",
-      "description": "Design dashboard and task views layout",
-      "courseId": "1",
-      "dueDate": "2026-12-16",
-      "priority": "High",
-      "status": "In Progress"
-    },
-    {
       "id": "102",
       "title": "Write API Integration Tests",
       "description": "Verify GET, POST, PUT, and DELETE endpoints",
       "courseId": "2",
       "dueDate": "2026-12-18",
       "priority": "Medium",
-      "status": "To Do"
+      "status": "In Progress",
+      "updatedAt": "2026-12-14T07:23:49.827Z"
     }
   ],
   "profile": {
@@ -40,7 +32,7 @@
     "email": "student@university.edu.eg",
     "major": "Computer Science",
     "year": "4th Year",
-    "theme": "dark"
+    "theme": "light"
   },
   "$schema": "./node_modules/json-server/schema.json"
 }
