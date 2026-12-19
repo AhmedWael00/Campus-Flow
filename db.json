@@ -13,6 +13,27 @@
       "code": "CS305",
       "instructor": "Dr. Mohamed Ali",
       "description": "Agile workflows, software testing, and system design."
+    },
+    {
+      "id": "3",
+      "name": "Database Systems",
+      "code": "CS302",
+      "instructor": "Dr. Khaled Hassan",
+      "description": "Relational modeling, SQL optimization, normalization, and transactions."
+    },
+    {
+      "id": "4",
+      "name": "Computer Networks",
+      "code": "CS310",
+      "instructor": "Dr. Mona Mahmoud",
+      "description": "OSI & TCP/IP layers, routing protocols, HTTP, and REST fundamentals."
+    },
+    {
+      "id": "5",
+      "name": "Operating Systems",
+      "code": "CS304",
+      "instructor": "Dr. Tarek Ibrahim",
+      "description": "Processes, threads, CPU scheduling, synchronization, and memory management."
     }
   ],
   "tasks": [
@@ -25,6 +46,96 @@
       "priority": "Medium",
       "status": "In Progress",
       "updatedAt": "2026-12-14T07:23:49.827Z"
+    },
+    {
+      "id": "103",
+      "title": "Design Campus Flow Wireframes",
+      "description": "Build responsive light and dark mode mockups for dashboard, courses, and tasks.",
+      "courseId": "1",
+      "dueDate": "2026-12-15",
+      "priority": "High",
+      "status": "Completed",
+      "updatedAt": "2026-12-15T18:10:00.000Z"
+    },
+    {
+      "id": "104",
+      "title": "Prepare React Project Defense Slides",
+      "description": "Summarize architecture, AppContext data flow, and team roles for the presentation.",
+      "courseId": "1",
+      "dueDate": "2026-12-20",
+      "priority": "High",
+      "status": "To Do",
+      "updatedAt": "2026-12-18T14:30:00.000Z"
+    },
+    {
+      "id": "105",
+      "title": "Document Git Branching Workflow",
+      "description": "Write merge rules and pull request checklist for the 5-member team.",
+      "courseId": "2",
+      "dueDate": "2026-12-16",
+      "priority": "Low",
+      "status": "Completed",
+      "updatedAt": "2026-12-16T11:20:00.000Z"
+    },
+    {
+      "id": "106",
+      "title": "Normalize Course Registration Schema",
+      "description": "Convert raw enrollment tables to 3NF and draw the updated ERD diagram.",
+      "courseId": "3",
+      "dueDate": "2026-12-21",
+      "priority": "High",
+      "status": "In Progress",
+      "updatedAt": "2026-12-18T09:45:00.000Z"
+    },
+    {
+      "id": "107",
+      "title": "Practice SQL Join Queries",
+      "description": "Solve lab sheet 4 covering INNER, LEFT, and GROUP BY aggregation queries.",
+      "courseId": "3",
+      "dueDate": "2026-12-14",
+      "priority": "Medium",
+      "status": "Completed",
+      "updatedAt": "2026-12-14T20:00:00.000Z"
+    },
+    {
+      "id": "108",
+      "title": "Complete Subnetting Assignment",
+      "description": "Calculate IPv4 subnet masks, network addresses, and usable host ranges for 4 VLANs.",
+      "courseId": "4",
+      "dueDate": "2026-12-23",
+      "priority": "Medium",
+      "status": "To Do",
+      "updatedAt": "2026-12-17T16:05:00.000Z"
+    },
+    {
+      "id": "109",
+      "title": "Review HTTP Methods & Status Codes",
+      "description": "Compare GET, POST, PUT, PATCH, and DELETE behavior with Postman examples.",
+      "courseId": "4",
+      "dueDate": "2026-12-24",
+      "priority": "Low",
+      "status": "In Progress",
+      "updatedAt": "2026-12-18T19:15:00.000Z"
+    },
+    {
+      "id": "110",
+      "title": "Implement CPU Scheduling Simulator",
+      "description": "Compare FCFS, SJF, and Round Robin average waiting time across sample processes.",
+      "courseId": "5",
+      "dueDate": "2026-12-26",
+      "priority": "High",
+      "status": "To Do",
+      "updatedAt": "2026-12-17T10:30:00.000Z"
+    },
+    {
+      "id": "111",
+      "title": "Summarize Process Synchronization Notes",
+      "description": "Review mutexes, semaphores, and deadlock prevention conditions before quiz 3.",
+      "courseId": "5",
+      "dueDate": "2026-12-17",
+      "priority": "Medium",
+      "status": "Completed",
+      "updatedAt": "2026-12-17T21:00:00.000Z"
     }
   ],
   "profile": {
